@@ -4,6 +4,10 @@
 
 **A dope new ad campaign revealed every weekday at midday, right in your Chrome toolbar.**
 
+### 🐦 [Add Spotted. to Chrome](https://chromewebstore.google.com/detail/spotted-dope-daily-ad-cam/elcfhpoicpelodmmkdbbpnnaklodlgfk)
+
+Free on the Chrome Web Store. One click, no sign-up.
+
 - **Monday, Wednesday and Friday:** a recent campaign, launched in the last few weeks.
 - **Throwback Tuesday and Throwback Thursday:** a campaign from the last year that won something big. Not new. Still slaps.
 - **Weekends off.** Open it on a Saturday and the gull tells you to go outside.
@@ -56,19 +60,30 @@ Every past pick, searchable.
 
 **No tracking, no accounts, no API keys** inside the extension. It reads a public list of picks, and every pick is checked by hand before it goes in.
 
-## Install it (no coding needed, about 2 minutes)
+## Install it (one click)
 
-It's in **beta** and not on the Chrome Web Store yet, so you load it yourself. It's easier than it sounds.
+1. **Go to [Spotted. on the Chrome Web Store](https://chromewebstore.google.com/detail/spotted-dope-daily-ad-cam/elcfhpoicpelodmmkdbbpnnaklodlgfk).**
+2. **Click "Add to Chrome"**, then **Add extension**.
+3. **Pin the gull.** Click the puzzle-piece icon next to the address bar, then the pin next to **Spotted.**
+4. **Click the gull.** That's today's pick.
+
+Updates arrive on their own. So do the daily picks.
+
+<details>
+<summary><b>Want the newest beta before it reaches the store?</b></summary>
+
+Load it straight from this page instead. About two minutes, no coding.
 
 1. **Download it.** On this page, click the green **Code** button, then **Download ZIP**.
 2. **Unzip it.** Double-click the downloaded file. You'll get a folder called `spotted-daily-ads-main`.
 3. **Open Chrome's extensions page.** Type `chrome://extensions` in the address bar and press Enter.
 4. **Turn on Developer mode.** It's the switch in the top-right corner.
 5. **Click "Load unpacked"** (top left) and choose the `spotted-daily-ads-main` folder.
-6. **Pin the gull.** Click the puzzle-piece icon next to the address bar, then the pin next to **Spotted.**
-7. **Click the gull.** That's today's pick.
+6. **Pin the gull** and click it.
 
-To update later, download the ZIP again, replace the folder, and press the ↻ refresh icon on the Spotted. card in `chrome://extensions`. New daily picks arrive on their own; you only need to update for new features.
+To update, download the ZIP again, replace the folder, and press the ↻ refresh icon on the Spotted. card in `chrome://extensions`.
+
+</details>
 
 ## How it works
 
