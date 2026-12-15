@@ -83,6 +83,31 @@ flowchart LR
 > 7. Run `python3 scripts/validate.py --links`. Fix anything it flags.
 > 8. If a pick fails and you can't fix it, swap it for another. If nothing passes for a day, leave that day empty.
 > 9. Open one pull request titled `Spotted: week of {Monday's date}`. In the description, list each day: brand, agency, campaign, source link, and one line on why you picked it. Don't merge it yourself. (Fully automatic later: commit straight to `main` instead and open the same list as an issue, so the owner still gets the email.)
+> 10. **The notification email: make it scannable.** The owner reads it on a phone, so one crammed paragraph is useless. Plain text only, no markdown (asterisks show up raw). Use exactly this layout:
+>
+> ```
+> Spotted. picks for 21–25 Dec are ready. Merge by Mon 11:00.
+>
+> MON 21 · Heinz: "Heinz Trim"
+> Africa Creative · stunt · 1 pt
+> See it: https://www.adsoftheworld.com/campaigns/heinz-trim
+>
+> TUE 22 · THROWBACK · Coinbase: "Your Way Out"
+> Isle of Any · Cannes GP, Film Craft · 3 pts
+> See it: https://www.adsoftheworld.com/campaigns/your-way-out
+>
+> (one block like this per day, blank line between days)
+>
+> Review and merge: {PR link}
+>
+> Heads-up:
+> - {at most three, one short line each}
+> ```
+>
+> - The first line is the one thing to do. It becomes the phone banner.
+> - "See it" goes to the work itself: the Ads of the World page if there is one (check it credits the same agency), otherwise the source link.
+> - No reasons for each pick and no research notes in the email. Those go in the pull request.
+> - Days left empty get their own line: `WED 23 · empty (nothing good passed the checks)`.
 
 ## The feed and the weekly email
 
