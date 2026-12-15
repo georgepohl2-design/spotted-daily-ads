@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-25",
+  "updated": "2026-12-15",
   "rules": "One pick per weekday, none at weekends. Tuesdays and Thursdays are throwbacks (from 23 Nov 2026): major-award winners from the last year, marked throwback: true. Every other pick is fresh: shown only while it's 28 days old or less. campaignDate = launch or first trade coverage. Blurbs are written in our own words. format: what kind of idea it is (ad, stunt, activation, partnership, brand collab, gaming collab, out of home, influencer campaign, creator series, seeding, SMS, push notification, app, audio ad, live selling, social show, clipping, odd tactic); leave it out for a normal ad. b2b: true for a business-to-business brand (shows a B2B tag). agency 'No agency found' with agencyKey 'none' when no agency is credited anywhere; never guess. source.video: true when the link is the work itself on YouTube or similar, so the button says Watch. award is null unless the work officially won a major award. points: what the pick scores the agency in the Spotted League Table. 1 normally; 2 or 3 for something super special (a top Grand Prix or creative effectiveness win, or work that's genuinely super dope and widely credited).",
   "spotlights": [
     {
@@ -654,6 +654,126 @@
         "ireland",
         "charity",
         "animals"
+      ],
+      "points": 1
+    },
+    {
+      "featureDate": "2026-12-21",
+      "campaignDate": "2026-12-03",
+      "brand": "Heinz",
+      "agency": "Africa Creative",
+      "agencyKey": "africa-creative",
+      "agencyUrl": null,
+      "campaign": "Heinz Trim",
+      "format": "stunt",
+      "award": null,
+      "blurb": "Heinz invented a beard trim shaped like its own logo, so ketchup has nowhere to land. Free cuts in São Paulo. Branding, but on your face.",
+      "source": {
+        "name": "B&T",
+        "url": "https://www.bandt.com.au/heinz-in-brazil-helps-anyone-with-a-beard-eat-messy-burgers-with-bizarre-trim-campaign/"
+      },
+      "tags": [
+        "brazil",
+        "food",
+        "stunt"
+      ],
+      "points": 1
+    },
+    {
+      "featureDate": "2026-12-22",
+      "brand": "Coinbase",
+      "agency": "Isle of Any",
+      "agencyKey": "isle-of-any",
+      "agencyUrl": null,
+      "campaign": "Your Way Out",
+      "award": {
+        "show": "Cannes Lions 2026",
+        "prize": "Grand Prix, Film Craft",
+        "year": 2026
+      },
+      "blurb": "A man's life turned into a video game, all shot for real in camera. Low-poly masks, extras trained to walk like NPCs. Film Craft Grand Prix. Fair.",
+      "source": {
+        "name": "Cannes Lions",
+        "url": "https://www.canneslions.com/news/cannes-lions-international-festival-of-creativity-announces-winners-across-the-entertainment-and-craft-track-lions"
+      },
+      "tags": [
+        "us",
+        "fintech",
+        "film",
+        "craft"
+      ],
+      "throwback": true,
+      "points": 3
+    },
+    {
+      "featureDate": "2026-12-23",
+      "campaignDate": "2026-12-03",
+      "brand": "Dropbox",
+      "agency": "Big Spaceship",
+      "agencyKey": "big-spaceship",
+      "agencyUrl": null,
+      "campaign": "The Collab Chronicles: A Song of Disappearing Sounds",
+      "format": "creator series",
+      "award": null,
+      "blurb": "A tour guide recorded New York's disappearing sounds, buzzers and coin-op washers included. A DJ made them a track. On vinyl. From a file storage company.",
+      "source": {
+        "name": "DesignRush",
+        "url": "https://news.designrush.com/dropbox-big-spaceship-nyc-docuseries-vinyl"
+      },
+      "tags": [
+        "us",
+        "software",
+        "music",
+        "creators"
+      ],
+      "points": 1
+    },
+    {
+      "featureDate": "2026-12-24",
+      "brand": "Moncler",
+      "agency": "WeSayHi",
+      "agencyKey": "wesayhi",
+      "agencyUrl": null,
+      "campaign": "Warmer Together",
+      "award": {
+        "show": "Cannes Lions 2026",
+        "prize": "Grand Prix, Luxury",
+        "year": 2026
+      },
+      "blurb": "Al Pacino and Robert De Niro. Two chairs, two old friends, one puffer brand. Cannes gave it the Luxury Grand Prix. Warm enough for Christmas Eve.",
+      "source": {
+        "name": "Cannes Lions",
+        "url": "https://www.canneslions.com/news/the-cannes-lions-international-festival-of-creativity-announces-winners-on-its-penultimate-day"
+      },
+      "tags": [
+        "luxury",
+        "fashion",
+        "celebrity",
+        "film"
+      ],
+      "throwback": true,
+      "points": 2
+    },
+    {
+      "featureDate": "2026-12-25",
+      "campaignDate": "2026-12-08",
+      "brand": "Twix",
+      "agency": "adam&eve\\TBWA",
+      "agencyKey": "adam-eve-tbwa",
+      "agencyUrl": null,
+      "campaign": "Twix Christmas Compensation Scheme",
+      "format": "odd tactic",
+      "award": null,
+      "blurb": "Born at Christmas, so it's always one combined present? Twix is compensating 300 of you with £64.38 each. Happy birthday, specifically.",
+      "source": {
+        "name": "Famous Campaigns",
+        "url": "https://www.famouscampaigns.com/2026/12/twix-launch-campaign-to-compensate-people-born-at-christmas/"
+      },
+      "tags": [
+        "uk",
+        "christmas",
+        "confectionery",
+        "celebrity"
       ],
       "points": 1
     }
