@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "rules": "One pick per weekday, none at weekends or on major holidays (Christmas Day, Boxing Day, New Year's Day, Good Friday, Easter Monday). Tuesdays and Thursdays are throwbacks (from 23 Nov 2026): major-award winners from the last year, marked throwback: true. Every other pick is fresh: shown only while it's 28 days old or less. campaignDate = launch or first trade coverage. Blurbs are written in our own words. format: what kind of idea it is (ad, stunt, activation, partnership, brand collab, gaming collab, out of home, influencer campaign, creator series, seeding, SMS, push notification, app, audio ad, live selling, social show, clipping, odd tactic); leave it out for a normal ad. b2b: true for a business-to-business brand (shows a B2B tag). agency 'No agency found' with agencyKey 'none' when no agency is credited anywhere; never guess. source.video: true when the link is the work itself on YouTube or similar, so the button says Watch. award is null unless the work officially won a major award. points: what the pick scores the agency in the Spotted League Table. 1 normally; 2 or 3 for something super special (a top Grand Prix or creative effectiveness win, or work that's genuinely super dope and widely credited).",
   "spotlights": [
     {
@@ -776,6 +776,84 @@
         "celebrity"
       ],
       "points": 1
+    },
+    {
+      "featureDate": "2026-12-29",
+      "brand": "Lab-Grown Leather",
+      "agency": "VML Paris",
+      "agencyKey": "vml-paris",
+      "agencyUrl": null,
+      "campaign": "T-Rex Leather",
+      "format": "stunt",
+      "b2b": true,
+      "award": {
+        "show": "Eurobest 2026",
+        "prize": "Grand Prix, Creative B2B",
+        "year": 2026
+      },
+      "blurb": "A leather supplier rebuilt T. rex collagen in a lab and made a handbag out of it. Selling B2B materials with a dinosaur. Eurobest gave it the B2B Grand Prix. Obviously.",
+      "source": {
+        "name": "Ads of the World",
+        "url": "https://www.adsoftheworld.com/campaigns/lab-grown-leather-case-study"
+      },
+      "tags": [
+        "b2b",
+        "france",
+        "fashion",
+        "innovation"
+      ],
+      "throwback": true,
+      "points": 2
+    },
+    {
+      "featureDate": "2026-12-30",
+      "campaignDate": "2026-12-16",
+      "brand": "IKEA",
+      "agency": "Droga5 London",
+      "agencyKey": "droga5-london",
+      "agencyUrl": null,
+      "campaign": "The Storage Jacket",
+      "format": "stunt",
+      "award": null,
+      "blurb": "IKEA made a giant couture jacket with SKUBB and PAX-style storage in the lining and an Allen key zip pull. Not for sale. A wardrobe you wear. Fair.",
+      "source": {
+        "name": "Creative Salon",
+        "url": "https://creative.salon/articles/work/ikea-storage-collection-droga5"
+      },
+      "tags": [
+        "saudi-arabia",
+        "bahrain",
+        "retail",
+        "fashion"
+      ],
+      "points": 1
+    },
+    {
+      "featureDate": "2026-12-31",
+      "brand": "De'Longhi",
+      "agency": "LOLA Madrid",
+      "agencyKey": "lola",
+      "agencyUrl": null,
+      "campaign": "Tiny Coffee Shops",
+      "format": "activation",
+      "award": {
+        "show": "Cannes Lions 2026",
+        "prize": "Grand Prix, Industry Craft",
+        "year": 2026
+      },
+      "blurb": "Five coffee machines dressed up as tiny cafés from Milan to Tokyo. Over 1,500 hours of model-making, and they still make coffee. Cannes gave it a Grand Prix. Cute wins.",
+      "source": {
+        "name": "Ads of the World",
+        "url": "https://www.adsoftheworld.com/campaigns/tiny-coffee-shops-case-study"
+      },
+      "tags": [
+        "spain",
+        "coffee",
+        "design",
+        "craft"
+      ],
+      "throwback": true,
+      "points": 3
     }
   ],
   "throwbacksFrom": "2026-11-23"
