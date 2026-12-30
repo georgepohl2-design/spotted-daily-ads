@@ -1,7 +1,7 @@
-// Background worker: the midday nudge and the blue "1" for a new pick.
-import { loadData, todayISO, pickToday, store, isWeekend, alertMessage, alertTitle } from './lib/data.js';
+// Background worker: the midday nudge and the red "1" for a new pick.
+import { loadData, todayISO, pickToday, store, isDayOff, alertMessage, alertTitle } from './lib/data.js';
 import { setNewDot } from './lib/newdot.js';
-import { FEEDBACK_URL } from './lib/config.js';
+import { FEEDBACK_URL, SLACK_URL } from './lib/config.js';
 
 // Uninstalling opens the feedback form, so we can ask why.
 if (FEEDBACK_URL) chrome.runtime.setUninstallURL(FEEDBACK_URL);
@@ -32,15 +32,15 @@ async function schedule() {
 }
 
 // The pick to show today. The popup keeps showing the latest pick for up to
-// four weeks, but the blue "1" and the nudge only fire for a brand-new one.
+// four weeks, but the red "1" and the nudge only fire for a brand-new one.
 async function todaysPick() {
   const data = await loadData();
   return pickToday(data.spotlights.spotlights, todayISO());
 }
-// Never at weekends: the gull is off.
-const isNew = (pick) => pick && pick.featureDate === todayISO() && !isWeekend(todayISO());
+// Never at weekends or on major holidays: the gull is off.
+const isNew = (pick) => pick && pick.featureDate === todayISO() && !isDayOff(todayISO());
 
-// A small blue "1" on the icon if today's new pick hasn't been opened yet.
+// A small red "1" on the icon if today's new pick hasn't been opened yet.
 async function refreshBadge(pick) {
   const seen = (await store.get('lastSeen')) === todayISO();
   await setNewDot(isNew(pick) && !seen);
@@ -106,4 +106,10 @@ chrome.notifications.onClicked.addListener(async (id) => {
   } catch (_) {
     chrome.tabs.create({ url: chrome.runtime.getURL('popup.html') });
   }
+});
+
+// Our own "You're in" page says Slack is connected. Anyone else is ignored.
+chrome.runtime.onMessageExternal.addListener((msg, sender) => {
+  if (!SLACK_URL || sender.origin !== new URL(SLACK_URL).origin) return;
+  if (msg && msg.slack === 'on') store.set('slackOn', true);
 });

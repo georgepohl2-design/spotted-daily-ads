@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Spotted. card</title>
+<!-- The picture at the top of the Slack and Teams message. scripts/build_cards.py fills it in and photographs it. -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;width:1200px;height:600px;overflow:hidden;background:#E24B4A;color:#fff;font-family:Inter,Arial,sans-serif;position:relative}
+.gull{position:absolute;right:-22px;bottom:-34px;width:560px;height:560px}
+.top{position:absolute;left:56px;top:46px;display:flex;align-items:center;gap:20px}
+.mast{font:400 50px/1 Anton,Impact,sans-serif}
+.tag{font-size:26px;font-weight:700;background:#FAC775;color:#412402;padding:9px 20px 10px;transform:rotate(-2deg)}
+.main{position:absolute;left:56px;bottom:50px;width:690px}
+.brand{font:400 210px/1.02 Anton,Impact,sans-serif;margin:0 0 14px;letter-spacing:.5px}
+.by{font-size:36px;font-weight:500;line-height:1.25;margin:0 0 20px}.by b{font-weight:700}
+.camp{font:400 42px/1.2 Anton,Impact,sans-serif;margin:0;max-width:640px}
+.camp::before{content:'';display:block;width:90px;height:7px;background:currentColor;margin-bottom:18px}
+.old{background:#FAC775;color:#2C2C2A}.old .tag{background:#E24B4A;color:#fff}
+</style>
+<body><div class="top"><span class="mast">Spotted.</span><span class="tag" id="tag" hidden></span></div>
+<div class="main" id="main"><p class="brand"><span id="brand"></span></p><p class="by" id="by"></p><p class="camp" id="camp"></p></div>
+<svg class="gull" viewBox="0 0 260 260"><use href="#none"/></svg>
+<script>
+const p = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const $ = (id) => document.getElementById(id);
+$('brand').textContent = p.brand;
+if (p.agencyKey === 'none') $('by').textContent = 'No agency found';
+else { $('by').textContent = 'by '; $('by').append(Object.assign(document.createElement('b'), { textContent: p.agency })); }
+$('camp').textContent = `“${p.campaign}”`;
+document.body.classList.toggle('old', !!p.throwback); // throwbacks get the yellow edition
+if (p.throwback) document.querySelector('.mast').textContent = 'Spotted. Throwback';
+const tag = p.award ? p.award.prize : '';
+if (tag) { $('tag').textContent = tag; $('tag').hidden = false; }
+const gull = new DOMParser().parseFromString(p.gull, 'image/svg+xml').documentElement;
+gull.querySelector('rect').remove(); // the icon's red square
+document.querySelector('.gull').replaceChildren(...gull.children);
+// Biggest brand name that fits: on one line if it can stay big, else on two.
+document.fonts.load('210px Anton').then(() => document.fonts.ready).then(() => {
+  const b = $('brand').parentElement; const m = $('main');
+  const fits = (size, lines) => { b.style.fontSize = size + 'px'; return $('brand').getBoundingClientRect().width <= 690 && b.offsetHeight < size * 1.02 * (lines + 0.5) && m.offsetHeight <= 425; };
+  let size = 210; b.style.whiteSpace = 'nowrap';
+  while (size > 110 && !fits(size, 1)) size -= 4;
+  if (!fits(size, 1)) { b.style.whiteSpace = 'normal'; size = 130; while (size > 60 && !fits(size, 2)) size -= 4; }
+  document.body.dataset.ready = size;
+});
+</script></body></html>

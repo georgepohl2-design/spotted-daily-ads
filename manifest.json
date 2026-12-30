@@ -2,17 +2,16 @@
   "manifest_version": 3,
   "name": "Spotted. Dope Daily Ad Campaigns",
   "short_name": "Spotted.",
-  "version": "0.1.2",
-  "version_name": "0.1.2 beta",
-  "description": "A dope new ad campaign revealed every weekday at midday. Who made it (agency or in-house) and why it's good. (Beta)",
+  "version": "0.1.3",
+  "version_name": "0.1.3 beta",
+  "description": "Daily ad news and notifications: a dope ad campaign every weekday at midday. Who made it and why it's good. (Beta)",
   "action": {
     "default_title": "Spotted.",
     "default_popup": "popup.html",
     "default_icon": {
-      "16": "icons/icon16.png",
-      "32": "icons/icon32.png",
-      "48": "icons/icon48.png",
-      "128": "icons/icon128.png"
+      "16": "icons/toolbar16.png",
+      "32": "icons/toolbar32.png",
+      "48": "icons/toolbar48.png"
     }
   },
   "icons": {

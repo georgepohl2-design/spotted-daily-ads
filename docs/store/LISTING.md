@@ -3,7 +3,7 @@
 ## Store listing tab
 
 - **Name** (from the manifest): Spotted. Dope Daily Ad Campaigns
-- **Summary** (from the manifest): A dope new ad campaign revealed every weekday at midday. Who made it (agency or in-house) and why it's good. (Beta)
+- **Summary** (from the manifest): Daily ad news and notifications: a dope ad campaign every weekday at midday. Who made it and why it's good. (Beta)
 - **Category:** Fun (or the closest match the dashboard offers, e.g. Lifestyle)
 - **Language:** English (UK)
 - **Store icon:** `icons/icon128.png`
@@ -24,6 +24,7 @@ Click the gull and get:
 • Why it's good, in two blunt lines
 • A link to watch or read more
 • An award badge if it won something big
+• A share button, so your mates see it too
 
 The week:
 • Mon, Wed, Fri: fresh work
@@ -35,7 +36,7 @@ Also inside:
 • The Spotted League Table: which agencies are winning all the shiny things. Nobody cares. But we care.
 • Archive: every past pick
 
-A midday alert and a blue "1" so you never miss one.
+A midday alert and a red "1" so you never miss one.
 
 No accounts. No tracking. No ads. Ironic, we know.
 
@@ -45,8 +46,8 @@ It's a beta, so be nice. Something broken? Hit the feedback link at the bottom.
 ## Privacy practices tab
 
 - **Single purpose:** Shows one recent advertising campaign each weekday, with who made it and why it's good.
-- **Permission: storage:** Remembers, on your computer only, whether you've seen today's pick (for the blue "1"), whether the test alert worked, and keeps an offline copy of the picks.
-- **Permission: alarms:** Wakes the extension at midday to check for the new pick, and hourly to update the blue "1" (and send the midday alert late if the computer was asleep at noon).
+- **Permission: storage:** Remembers, on your computer only, whether you've seen today's pick (for the red "1"), whether the test alert worked, and keeps an offline copy of the picks.
+- **Permission: alarms:** Wakes the extension at midday to check for the new pick, and hourly to update the red "1" (and send the midday alert late if the computer was asleep at noon).
 - **Permission: notifications:** Shows one midday notification on weekdays with the brand, agency and campaign of the new pick, plus a test alert on the setup page when you ask for one.
 - **Remote code:** No. All code is inside the extension. It only downloads a JSON data file.
 - **Data usage:** tick nothing. Spotted. collects no user data. Tick the three certification boxes.

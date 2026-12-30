@@ -11,6 +11,7 @@ Free on the Chrome Web Store. One click, no sign-up.
 - **Monday, Wednesday and Friday:** a recent campaign, launched in the last few weeks.
 - **Throwback Tuesday and Throwback Thursday:** a campaign from the last year that won something big. Not new. Still slaps.
 - **Weekends off.** Open it on a Saturday and the gull tells you to go outside.
+- **Big holidays off too.** Christmas, Boxing Day, New Year's Day, Good Friday and Easter Monday. The gull is chilling.
 
 If you're in marketing or advertising and you like ads, give it a follow. Or don't. We don't care.
 
@@ -37,7 +38,7 @@ Click the seagull on your Chrome toolbar and you get:
 - **A link** to learn more on a free-to-read site.
 
 Plus:
-- **A little blue "1"** on the icon when there's a new ad you haven't seen, like an unread message.
+- **A little red "1"** on the icon when there's a new ad you haven't seen, like an unread message.
 - **A midday ping:** a notification at 12:00 on weekdays with the brand and who made it. A setup page on install checks it actually shows up on your computer.
 - **Don't poke the gull.** Hover over it and it glares at you. Click it and it squawks.
 - **Nothing stale.** Monday, Wednesday and Friday picks are never more than four weeks old. Tuesday and Thursday are throwbacks, so they're allowed to be.
@@ -58,7 +59,7 @@ Every past pick, searchable.
 
 **Prefer a feed reader?** Every pick that has run is in the [Spotted. feed](https://georgepohl2-design.github.io/spotted-daily-ads/feed.xml).
 
-**No tracking, no accounts, no API keys** inside the extension. It reads a public list of picks, and every pick is checked by hand before it goes in.
+**No tracking, no accounts, no API keys** inside the extension. It reads a public list of picks, and every pick is checked against its source before it goes in.
 
 ## Install it (one click)
 
@@ -89,18 +90,18 @@ To update, download the ZIP again, replace the folder, and press the ↻ refresh
 
 ```mermaid
 flowchart LR
-    A[Publications, award shows, LinkedIn, YouTube, influencers, podcasts] -->|every Sunday| B[Claude lines up several picks for the week]
-    B --> C[Each ad reviewed manually to make sure it's legit]
-    C -->|approved| D[data/spotlights.json in this repo]
+    A[Publications, award shows, LinkedIn, YouTube, influencers, podcasts] -->|every Friday| B[Claude lines up several picks for the week]
+    B --> C[Each ad checked against its source to make sure it's legit]
+    C -->|passes| D[data/spotlights.json in this repo]
     D -->|GitHub Pages| E[Public copy of the picks]
     E -->|checked daily| F[Spotted. in your Chrome]
     D -.->|copy bundled inside, in case you're offline| F
 ```
 
-1. **Every Sunday, a scheduled Claude routine lines up the next week's picks to review:** three fresh campaigns and two throwbacks.
-2. **Each ad is reviewed manually to make sure it's legit.** The brand, the agency, the campaign name and the date all have to be confirmed in the source, and the link has to work.
-3. **An automatic [checker](scripts/validate.py) runs too.** It blocks missing facts, insecure links, two picks on one day, weekend picks, minor awards, and anything more than four weeks old.
-4. **Once approved, the week goes live.** Every installed copy of Spotted. picks it up from GitHub Pages, and falls back to the copy bundled inside if you're offline.
+1. **Every Friday, a scheduled Claude routine lines up the next week's picks:** three fresh campaigns and two throwbacks.
+2. **Claude checks each ad against its source to make sure it's legit.** The brand, the agency, the campaign name and the date all have to be confirmed in the source, and the link has to work.
+3. **An automatic [checker](scripts/validate.py) runs too.** It blocks missing facts, insecure links, two picks on one day, weekend and holiday picks, minor awards, and anything more than four weeks old.
+4. **If it passes, the week goes live.** Every installed copy of Spotted. picks it up from GitHub Pages, and falls back to the copy bundled inside if you're offline.
 
 The details are in [AUTOMATION.md](AUTOMATION.md).
 
@@ -119,7 +120,7 @@ The details are in [AUTOMATION.md](AUTOMATION.md).
 ```
 manifest.json        Chrome extension settings (Manifest V3)
 popup.html/.css/.js  The popup you see
-background.js        The midday nudge and the blue "1" for a new pick
+background.js        The midday nudge and the red "1" for a new pick
 welcome.html         The setup page that opens on install: test the midday alert
 lib/                 Shared code: loading data, dates, league table maths
 data/                The picks, quotes and league table (this is what the weekly job updates)

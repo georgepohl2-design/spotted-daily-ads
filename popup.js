@@ -1,8 +1,9 @@
 import {
   loadData, todayISO, niceDate, pastPicks, pickToday, issueNumber, streetCred, safeUrl, store, weekday, daysBetween, beforeNoon, hasAgency,
+  holidayName, isDayOff, nextAdWords,
 } from './lib/data.js';
 import { setNewDot } from './lib/newdot.js';
-import { FEEDBACK_URL } from './lib/config.js';
+import { FEEDBACK_URL, shareUrl } from './lib/config.js';
 
 const $ = (id) => document.getElementById(id);
 const hasExt = typeof chrome !== 'undefined' && !!(chrome.runtime && chrome.runtime.id);
@@ -66,35 +67,65 @@ function renderCard(s, fresh = false) {
       el('p', { class: 'blurb' }, s.blurb),
     ),
     link(`${s.source.video ? 'Watch it on' : 'Read more on'} ${s.source.name} ↗`, s.source.url, 'btn'),
+    renderShare(s),
     s.throwback
       ? el('p', { class: 'released' }, 'Not new. Won stuff. Deal with it.')
       : el('p', { class: 'released' }, `Released ${niceDate(s.campaignDate, true)}`),
   );
 }
 
+// Share: one click copies the ad's own page, ready to paste anywhere. Then the quick ways to send it.
+function renderShare(s) {
+  const url = shareUrl(s);
+  const words = `${s.brand}${hasAgency(s) ? ` by ${s.agency}` : ''}: dope ad, have a look.`;
+  const ways = el('p', { class: 'share-ways', hidden: '' }, 'Or send it on ',
+    link('WhatsApp', `https://wa.me/?text=${encodeURIComponent(`${words} ${url}`)}`), ', ',
+    link('LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`), ' or ',
+    link('Teams', `https://teams.microsoft.com/share?href=${encodeURIComponent(url)}`), '.');
+  const box = el('input', { class: 'search', readonly: '', value: url, 'aria-label': 'Link to this ad', hidden: '' });
+  const btn = el('button', { class: 'btn ghost share', onclick: async () => {
+    ways.hidden = false;
+    try {
+      await navigator.clipboard.writeText(url);
+      btn.textContent = 'Link copied. Paste it to someone.';
+      btn.classList.add('copied');
+    } catch (_) { // copying was blocked: show the link so they can copy it by hand
+      btn.textContent = 'Copy this link:';
+      box.hidden = false;
+      box.select();
+    }
+  } }, 'Share this ad');
+  return el('div', { class: 'share-box' }, btn, box, ways);
+}
+
 function renderEmpty() {
   return el('div', { class: 'empty' },
     el('img', { src: 'icons/icon128.png', alt: '' }),
     el('h2', {}, 'Nothing today'),
-    el('p', {}, "The gull's on a break. Nothing fresh in the last four weeks."),
+    el('p', {}, "Today's ad is running late. Blame the gull. Check back in a bit."),
     el('button', { class: 'btn ghost', onclick: () => showTab('archive') }, 'Have a look at old stuff'),
   );
 }
 
-// Weekends: no new ad, just abuse. The button still shows Friday's.
-const WEEKEND = {
-  Saturday: ['Why are you looking at me?', "It's Saturday. You shouldn't be working, you absolute loser. Go outside. New ad Monday."],
-  Sunday: ['On the seventh day, we rest.', 'Even the gull is having a lie-in. New ad tomorrow at midday.'],
+// Weekends and major holidays: no new ad, just abuse. The button still shows the last one.
+const DAYS_OFF = {
+  Saturday: ['Why are you looking at me?', "It's Saturday. You shouldn't be working, you absolute loser. Go outside."],
+  Sunday: ['On the seventh day, we rest.', 'Even the gull is having a lie-in.'],
+  'Christmas Day': ["It's Christmas. Go away.", 'The gull is chilling. Go and eat a roast potato.'],
+  'Boxing Day': ['Still chilling.', "It's Boxing Day. The gull is face down in the leftovers."],
+  "New Year's Day": ['New year. Same gull.', "It's chilling. Don't talk to it about resolutions."],
+  'Good Friday': ["It's Good Friday.", 'Good because nobody is working. The gull is chilling.'],
+  'Easter Monday': ['The gull found the eggs.', "All of them. It's having a lie down."],
 };
-function renderWeekend(day, pick) {
-  const [head, line] = WEEKEND[day];
+function renderDayOff(name, pick) {
+  const [head, line] = DAYS_OFF[name];
   const box = $('tab-spotlight');
   return el('div', { class: 'empty' },
     el('img', { src: 'icons/icon128.png', alt: '' }),
     el('h2', {}, head),
-    el('p', {}, line),
+    el('p', {}, `${line} New ad ${nextAdWords(TODAY)}.`),
     pick
-      ? el('button', { class: 'btn ghost', onclick: () => box.replaceChildren(renderCard(pick)) }, "Fine. Show me Friday's")
+      ? el('button', { class: 'btn ghost', onclick: () => box.replaceChildren(renderCard(pick)) }, `Fine. Show me ${weekday(pick.featureDate)}'s`)
       : null,
   );
 }
@@ -104,15 +135,15 @@ function renderSpotlight() {
   const spots = DATA.spotlights.spotlights;
   const pick = pickToday(spots, TODAY);
   const box = $('tab-spotlight');
-  const day = weekday(TODAY);
-  if (WEEKEND[day]) box.replaceChildren(renderWeekend(day, pick));
+  const off = isDayOff(TODAY);
+  if (off) box.replaceChildren(renderDayOff(holidayName(TODAY) || weekday(TODAY), pick));
   else box.replaceChildren(pick ? renderCard(pick, isUnseen(pick)) : renderEmpty());
   // Weekday morning: today's pick isn't out yet, so say when it lands.
   const today = spots.some((s) => s.featureDate === TODAY);
-  if (!WEEKEND[day] && today && TODAY === todayISO() && beforeNoon()) {
+  if (!off && today && TODAY === todayISO() && beforeNoon()) {
     box.prepend(el('p', { class: 'muted small drop-note' }, `Today's pick drops at 12:00.${pick ? " Here's the last one." : ''}`));
   }
-  $('mast-meta').dataset.spotlight = WEEKEND[day] ? 'Closed' : pick ? `No. ${String(issueNumber(spots, pick)).padStart(3, '0')}` : '';
+  $('mast-meta').dataset.spotlight = off ? 'Closed' : pick ? `No. ${String(issueNumber(spots, pick)).padStart(3, '0')}` : '';
 }
 
 /* ---------- Guru says ---------- */
@@ -192,6 +223,7 @@ const GULL_LINES = [
   'I\'m on my break.', 'Go and read the ad.', 'That\'s my good side. Rude.', 'Squawk. Happy now?',
   'I bite, you know.', 'Have you got chips?',
 ];
+const HOLIDAY_LINES = ['I\'m chilling. Go away.', 'It\'s a holiday. Shoo.', 'Not today, mate.'];
 const WEEKEND_LINES = ['It\'s the weekend. Leave me alone.', 'Not today, mate.', 'Go outside. Seriously.'];
 let gullLast = -1; let bubbleTimer = null;
 function squawk() {
@@ -217,7 +249,7 @@ function squawk() {
 }
 function pokeGull() {
   const gull = $('gull');
-  const lines = ['Saturday', 'Sunday'].includes(weekday(TODAY)) ? WEEKEND_LINES : GULL_LINES;
+  const lines = holidayName(TODAY) ? HOLIDAY_LINES : isDayOff(TODAY) ? WEEKEND_LINES : GULL_LINES;
   let i = Math.floor(Math.random() * lines.length);
   if (lines.length > 1 && i === gullLast) i = (i + 1) % lines.length;
   gullLast = i;
@@ -267,7 +299,7 @@ async function start() {
   // it goes for good only once they say the test worked or click a Spotted alert.
   if (hasExt && !(await store.get('alertsChecked'))) $('alert-nudge').hidden = false;
 
-  // Opening the popup counts as "seen": clear the blue "1". It records the pick shown,
+  // Opening the popup counts as "seen": clear the red "1". It records the pick shown,
   // so a peek in the morning (yesterday's pick) doesn't cancel today's midday alert.
   const shown = pickToday(DATA.spotlights.spotlights, TODAY);
   if (shown) await store.set('lastSeen', shown.featureDate);

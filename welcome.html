@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Spotted. Turn on the midday alert</title>
+  <title>Set up Spotted.</title>
   <link rel="stylesheet" href="welcome.css">
 </head>
 <body>
@@ -14,46 +14,77 @@
   </header>
 
   <main class="card">
-    <p class="kicker">One last thing</p>
-    <h1>Turn on the midday alert</h1>
-    <p class="lead">Every weekday at 12:00 the gull drops a dope new ad. Make sure you actually see it.</p>
+    <ol class="track" aria-label="Setup steps">
+      <li><button id="go-1" class="stop"><span class="num">1</span> Chrome alert</button></li>
+      <li><button id="go-2" class="stop"><span class="num">2</span> Slack or Teams</button></li>
+      <li><button id="go-3" class="stop"><span class="num">3</span> Pin the gull</button></li>
+    </ol>
 
-    <ol class="steps">
-      <li id="step-setup" class="step">
-        <h2><span class="num">1</span> Let Chrome show alerts</h2>
-        <p class="muted">If a box just popped up asking to allow notifications, click <b>Allow</b>. Then check:</p>
+    <section id="step-1">
+      <h1>Get it on your desktop</h1>
+      <p class="lead">Every weekday at midday, a dope new ad pops up in Chrome. Let's check you can see it.</p>
+      <p class="muted">Chrome asking to show notifications? Click <b>Allow</b>.</p>
+      <button id="send-test" class="btn">Send me a test alert</button>
+
+      <div id="did-it" class="ask" hidden>
+        <p><b>Did a Spotted. alert pop up?</b> It should be at the top right of your screen, waiting for a click.</p>
+        <div class="row">
+          <button id="yes" class="btn">Yes, got it</button>
+          <button id="no" class="btn ghost">No, nothing</button>
+        </div>
+      </div>
+
+      <div id="fix" class="fix" hidden>
+        <p id="fix-text"><b>Your computer is hiding it.</b> Quick fix:</p>
         <a id="open-settings" class="btn ghost settings-btn" hidden>Open alert settings ↗</a>
         <ol id="setup-steps" class="setup"></ol>
-        <p class="note">This only lets Chrome show alerts. Websites still have to ask you first, so it won't turn on alerts from everything.</p>
-      </li>
+        <button id="try-again" class="btn">Try again</button>
+        <p class="note">This only lets Chrome show alerts. Websites still have to ask you first.</p>
+      </div>
+      <p class="skip"><button id="skip-1" class="link">Skip this one →</button></p>
+    </section>
 
-      <li class="step">
-        <h2><span class="num">2</span> Send yourself a test</h2>
-        <button id="send-test" class="btn">Send me a test alert</button>
+    <section id="step-2" hidden>
+      <h1>Get it at work too</h1>
+      <p class="lead">The same ad, sent to you as a message at midday. Works on your phone, even with Chrome closed.</p>
 
-        <div id="did-it" class="ask" hidden>
-          <p><b>Did a Spotted. alert pop up?</b> The gull in your toolbar should have a blue <span class="dot">1</span> now too.</p>
-          <div class="row">
-            <button id="yes" class="btn">Yes, got it</button>
-            <button id="no" class="btn ghost">No, nothing</button>
-          </div>
+      <div class="way" id="slack">
+        <div class="way-top">
+          <h2>Slack</h2>
+          <a id="slack-add" class="btn" target="_blank" hidden>Add to Slack</a>
+          <span id="slack-soon" class="soon">Coming soon</span>
+          <span id="slack-on" class="on" hidden>✓ Connected</span>
         </div>
+        <ol id="slack-path" class="path" hidden>
+          <li id="path-1">Click the button</li>
+          <li id="path-2">Press Allow in Slack</li>
+          <li id="path-3">Connected</li>
+        </ol>
+        <p id="slack-note" class="small" aria-live="polite">Only you get the message. Spotted. can't read your Slack.</p>
+      </div>
 
-        <div id="sorted" class="good" hidden>
-          <p><b>Sorted.</b> See you at midday.</p>
-        </div>
+      <div class="way">
+        <div class="way-top"><h2>Teams</h2><span class="soon">Coming soon</span></div>
+      </div>
+      <p class="skip"><button id="skip-2" class="link">Chrome is enough for me →</button></p>
+    </section>
 
-        <div id="fix" class="fix" hidden>
-          <p id="fix-text"><b>Your Mac is still hiding it.</b> Click <b>Open alert settings</b> in step 1 and turn on <b>Google Chrome Helper (Alerts)</b>. That's usually the one. Then try again.</p>
-          <button id="try-again" class="btn">Try again</button>
-        </div>
-      </li>
+    <section id="step-3" hidden>
+      <h1>Pin the gull</h1>
+      <p class="lead">So you can open today's ad whenever you like.</p>
+      <ol class="setup">
+        <li>Click the jigsaw piece at the top right of Chrome.</li>
+        <li>Click the pin next to Spotted.</li>
+      </ol>
+      <p class="muted">A red <span class="dot">1</span> means there's a new ad.</p>
+      <button id="pinned" class="btn">Done</button>
+    </section>
 
-      <li class="step">
-        <h2><span class="num">3</span> Pin the gull</h2>
-        <p class="muted">Click the jigsaw piece at the top right of Chrome, then the pin next to Spotted. A blue <span class="dot">1</span> shows when there's a new ad, even if alerts are off.</p>
-      </li>
-    </ol>
+    <section id="step-4" hidden>
+      <h1>Sorted.</h1>
+      <p class="lead" id="next-ad"></p>
+      <ul id="summary" class="summary"></ul>
+    </section>
     <p id="feedback" class="feedback" hidden>Spotted. is in beta. <a id="feedback-link" target="_blank" rel="noopener">Tell us what to fix →</a></p>
   </main>
 

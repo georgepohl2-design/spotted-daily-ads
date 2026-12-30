@@ -1,13 +1,15 @@
-name: Update the feed
+name: Update the feed, pictures and shared pages
 
 # Rebuilds feed.xml (the RSS feed of picks that have run) just after midday on
 # weekdays, and whenever the picks change. Email tools send the weekly email from it.
+# When the picks change it also makes each new ad's picture (cards/) and the page people
+# land on when someone shares it (ad/).
 on:
   schedule:
     - cron: "1 12 * * 1-5"   # 12:01 UTC, just after the midday reveal (UK winter time)
   push:
     branches: [main]
-    paths: ["data/spotlights.json", "scripts/build_feed.py"]
+    paths: ["data/spotlights.json", "scripts/build_*.py", "ad/template.html", "cards/card.html"]
   workflow_dispatch:
 
 permissions:
@@ -23,13 +25,18 @@ jobs:
           python-version: "3.12"
       - name: Build feed.xml
         run: python3 scripts/build_feed.py
+      - name: Make the pages people share
+        run: python3 scripts/build_share.py
+      - name: Make the pictures
+        run: python3 scripts/build_cards.py
+        continue-on-error: true   # a missing picture must not hold up the rest
       - name: Save it if it changed
         run: |
-          if [ -n "$(git status --porcelain feed.xml)" ]; then
+          if [ -n "$(git status --porcelain feed.xml ad cards)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add feed.xml
-            git commit -m "Update feed"
+            git add feed.xml ad cards
+            git commit -m "Update feed, pictures and shared pages"
             git push
           else
             echo "No change"

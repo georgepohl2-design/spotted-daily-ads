@@ -4,46 +4,46 @@ How Spotted. gets a fresh pick every weekday, without putting an API key inside 
 
 ## The short version
 
-A **scheduled Claude routine** runs in the cloud every **Sunday morning** and lines up the whole week: Monday, Wednesday and Friday fresh picks, plus the Tuesday and Thursday throwbacks. You get **one email with all five** and approve them in one click.
+A **scheduled Claude routine** runs in the cloud every **Friday morning** and lines up the whole week: Monday, Wednesday and Friday fresh picks, plus the Tuesday and Thursday throwbacks. The week **goes live by itself** once the checks pass, and you get **one message with all five** in case you want one swapped.
 
 ```mermaid
 flowchart LR
-    A[Sunday 07:00 UK: Claude routine wakes up] --> B[Finds 3 fresh campaigns and 2 award-winning throwbacks]
+    A[Friday 07:00 UK: Claude routine wakes up] --> B[Finds 3 fresh campaigns and 2 award-winning throwbacks]
     B --> C[Checks brand, agency, date and link for each]
     C --> D[Writes two blunt lines each, adds them to data/spotlights.json]
     D --> E[Checker runs automatically]
     E -->|passes| F[Opens one pull request: 'Spotted: week of 30 Nov']
     E -->|fails| X[Swaps out the bad pick, or leaves that day empty]
-    F --> G[You get one email with all 5, approve in one click]
+    F --> G[Checks pass, so Claude merges it: the week is live]
     G --> H[Mon-Fri 12:00: everyone's gull pings]
 ```
 
-**Later, fully automatic:** once you trust the picks, the routine publishes the week straight away and the email becomes a heads-up you can ignore. That's one setting in the prompt (step 9).
+**Ads always go out.** Since 22 Dec 2026 nothing waits for approval. The message is a heads-up you can ignore.
 
 ## Why this setup
 
 - **No key in the extension.** Extensions are public code, so anything inside one can be read by anyone. The routine runs on Claude's side, so there's nothing to leak.
 - **Your laptop can be off.** The routine runs in the cloud on a schedule.
-- **One review a week, not five.** All five picks arrive together. Approve them, or ask Claude to swap one.
-- **It's checked twice.** Claude checks the facts against the source, then [`scripts/validate.py`](scripts/validate.py) runs before anything is published. It blocks missing fields, two picks on one day, weekend picks, non-throwbacks on Tuesdays and Thursdays, weeks with more than three normal video or TV ads, non-https links, minor awards, and anything more than four weeks old.
-- **Still fresh.** Friday's pick is found on Sunday, so it's at most a few days older than a same-day pick. The 4-week rule still holds.
+- **One message a week, not five.** All five picks arrive together. Ignore it, or ask Claude to swap one before its day.
+- **It's checked twice.** Claude checks the facts against the source, then [`scripts/validate.py`](scripts/validate.py) runs before anything is published. It blocks missing fields, two picks on one day, weekend picks, holiday picks, non-throwbacks on Tuesdays and Thursdays, weeks with more than three normal video or TV ads, non-https links, minor awards, and anything more than four weeks old.
+- **Still fresh.** Next Friday's pick is found a week ahead, so it's at most a week older than a same-day pick. The 4-week rule still holds.
 
 ## Setup
 
 **Now (done).** Researched and verified picks up to 14 Dec 2026, bundled in the extension and served from GitHub Pages.
 
 **Next: the weekly routine** (`/schedule` in Claude Code, or claude.ai/code → Routines):
-- **Schedule:** every Sunday at 07:00 UK time.
+- **Schedule:** every Friday at 07:00 UK time.
 - **Repo:** `georgepohl2-design/spotted-daily-ads`, with Claude's GitHub access limited to this one repo.
 - **Prompt:** the routine prompt below.
-- **Your review:** the routine opens a pull request called `Spotted: week of {Monday's date}`, listing all five picks with their links. GitHub emails you. Press **Merge** if they're fine. If not, comment on the one to swap and Claude fixes it. Merge by Monday 11:00 so Monday's pick goes out at midday.
-- **If you don't get round to it:** nothing goes out that week until you merge. Once you switch to automatic, this stops being a risk.
+- **Your review:** the routine opens a pull request called `Spotted: week of {Monday's date}`, listing all five picks with their links. Once the checks pass, the routine merges it. To swap one, tell Claude before its day.
+- **If you don't get round to it:** the ads go out anyway.
 
 **Award reference list:** `data/league.json` → `wins` lists official 2026 top prizes. It is not scored (the league is scored only from Spotted ad picks), but it helps find throwbacks. Add to it from official results pages only.
 
 ## The routine prompt (draft)
 
-> You maintain the Spotted. Chrome extension in this repo. Add next week's five picks (Monday to Friday) to `data/spotlights.json`. Skip any day that already has a pick.
+> You maintain the Spotted. Chrome extension in this repo. Add next week's five picks (Monday to Friday) to `data/spotlights.json`. Skip any day that already has a pick, and leave major holidays empty on purpose: Christmas Day, Boxing Day, New Year's Day, Good Friday and Easter Monday. The gull is chilling.
 >
 > 0. For each day: Monday, Wednesday and Friday are fresh picks (steps 1 to 6). Tuesday and Thursday are throwbacks: so find a major-award winner (Grand Prix, Gold, Silver, Bronze, Pencil, Effie, IPA Effectiveness) from the last 12 months that hasn't run yet, set `throwback: true`, fill in `award` with its `year`, and leave out `campaignDate`. Then skip to step 3.
 > **Key source: Breaking & Entering Media** (Geno Schellenberger and Jack Westerkamp). Check them first every week: their newsletter (breakingandentering.beehiiv.com), site (breaking-entering.com), YouTube (@BreakingandEnteringMedia), podcast, and LinkedIn (linkedin.com/company/breaking-entering-media), including their "Top 5 agencies of the week". Treat the work they cover as a strong signal, but still confirm brand, agency, campaign and date in the source itself.
@@ -81,12 +81,12 @@ flowchart LR
 > 6. Blurb: two short lines in our voice: chill, blunt, a bit can't-be-bothered, about why it's cool. Under 200 characters. Your own words, never article text. Joke about the awards circus or the idea, never about people or an agency's work. Example: "People want to steal KitKats. We get it. They made an ad about it. Fair."
 > 6b. Points: set `points` to 1. Use 2 or 3 only for something super special: a top Grand Prix or creative effectiveness winner, or work that's genuinely super dope and widely credited. Most weeks have at most one 3.
 > 7. Run `python3 scripts/validate.py --links`. Fix anything it flags.
-> 8. If a pick fails and you can't fix it, swap it for another. If nothing passes for a day, leave that day empty.
-> 9. Open one pull request titled `Spotted: week of {Monday's date}`. In the description, list each day: brand, agency, campaign, source link, and one line on why you picked it. Don't merge it yourself. (Fully automatic later: commit straight to `main` instead and open the same list as an issue, so the owner still gets the email.)
+> 8. If a pick fails and you can't fix it, swap it for another. Every weekday that isn't a major holiday needs an ad, so keep looking. Never fill a day with a guess: leave it empty only if nothing can be confirmed.
+> 9. Open one pull request titled `Spotted: week of {Monday's date}`. In the description, list each day: brand, agency, campaign, source link, and one line on why you picked it. Change only the three data files. Once the `validate` check passes, merge it yourself. Never merge past a failing check, and never merge code or docs this way.
 > 10. **The notification email: make it scannable.** The owner reads it on a phone, so one crammed paragraph is useless. Plain text only, no markdown (asterisks show up raw). Use exactly this layout:
 >
 > ```
-> Spotted. picks for 21–25 Dec are ready. Merge by Mon 11:00.
+> Spotted. ads for 21–25 Dec are live. Nothing to do.
 >
 > MON 21 · Heinz: "Heinz Trim"
 > Africa Creative · stunt · 1 pt
@@ -98,7 +98,7 @@ flowchart LR
 >
 > (one block like this per day, blank line between days)
 >
-> Review and merge: {PR link}
+> Want one swapped? Tell Claude before its day: {PR link}
 >
 > Heads-up:
 > - {at most three, one short line each}
@@ -107,13 +107,21 @@ flowchart LR
 > - The first line is the one thing to do. It becomes the phone banner.
 > - "See it" goes to the work itself: the Ads of the World page if there is one (check it credits the same agency), otherwise the source link.
 > - No reasons for each pick and no research notes in the email. Those go in the pull request.
-> - Days left empty get their own line: `WED 23 · empty (nothing good passed the checks)`.
+> - Holidays get their own line: `FRI 25 · Christmas Day, gull's chilling`.
+> - Other days left empty get their own line: `WED 23 · empty (nothing good passed the checks)`.
 
 ## The feed and the weekly email
 
 - [`scripts/build_feed.py`](scripts/build_feed.py) writes `feed.xml`, an RSS feed of every pick that has already run (never future ones).
 - A GitHub Action ([`.github/workflows/feed.yml`](.github/workflows/feed.yml)) rebuilds it just after midday on weekdays and whenever the picks change. It's served at https://georgepohl2-design.github.io/spotted-daily-ads/feed.xml.
 - An email tool with RSS-to-email (beehiiv, Kit, Mailchimp and others) can send a weekly round-up from it automatically. The tool holds subscribers' addresses, never this repo or the extension.
+
+## The shared ad pages and the pictures
+
+- "Share this ad" in the popup copies the link to that ad's own page, `ad/YYYY-MM-DD/`. [`scripts/build_share.py`](scripts/build_share.py) makes one per ad from `ad/template.html`.
+- [`scripts/build_cards.py`](scripts/build_cards.py) makes the picture that shows up when the link is pasted, `cards/YYYY-MM-DD.png`.
+- The same GitHub Action makes both as soon as the week's picks land, so the link works the moment an ad is out. Swap or correct a pick and its page and picture are remade.
+- Nobody has to do anything each week.
 
 ## Option B: a GitHub Action instead of a Claude routine
 
@@ -125,5 +133,5 @@ If you'd rather not use a routine, a GitHub Action can run the same steps on a s
 ## Things to keep an eye on
 
 - **Paywalls.** Prefer free-to-read sources for "Read more" (The Drum, B&T, Creative Review, Marketing Dive). Ad Age and some Adweek pieces are paywalled.
-- **Thin weeks.** Late December is quiet. If nothing fresh passes the checks, the routine should skip the day. The extension then shows the last pick while it's still under four weeks old, and after that "Nothing today. The gull's on a break."
+- **Thin weeks.** Late December is quiet. If a day really can't be filled, the extension shows the last pick while it's still under four weeks old, and after that "Nothing today. Today's ad is running late."
 - **Corrections.** If a fact turns out wrong, edit the entry in `data/spotlights.json`. Every extension picks up the fix on the next refresh.

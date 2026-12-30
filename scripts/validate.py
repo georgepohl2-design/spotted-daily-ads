@@ -5,8 +5,8 @@ Run it from the repo folder:
     python3 scripts/validate.py            # checks the data
     python3 scripts/validate.py --links    # also checks every link still loads
 
-It stops a bad pick going out: missing fields, a duplicate day, a weekend pick,
-a fresh campaign that's more than four weeks old on the day it runs, a
+It stops a bad pick going out: missing fields, a duplicate day, a weekend or
+major-holiday pick, a fresh campaign that's more than four weeks old on the day it runs, a
 throwback that isn't a major-award winner from the last year, a week with more
 than three normal video or TV ads, or a link that isn't https. Tuesdays and
 Thursdays must be throwbacks.
@@ -14,7 +14,7 @@ Thursdays must be throwbacks.
 import json
 import sys
 import urllib.request
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -73,6 +73,19 @@ quotes = json.loads((ROOT / "data/quotes.json").read_text())
 league = json.loads((ROOT / "data/league.json").read_text())
 TB_FROM = spots.get("throwbacksFrom", "9999-12-31")
 
+
+def holidays(year):
+    """Major holidays: the gull is chilling. Keep in step with holidayName() in lib/data.js."""
+    a, b, c = year % 19, year // 100, year % 100
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    l = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    n = h + l - 7 * ((a + 11 * h + 22 * l) // 451) + 114
+    easter = date(year, n // 31, n % 31 + 1)
+    return {date(year, 1, 1): "New Year's Day", easter - timedelta(days=2): "Good Friday",
+            easter + timedelta(days=1): "Easter Monday", date(year, 12, 25): "Christmas Day",
+            date(year, 12, 26): "Boxing Day"}
+
+
 seen_days = set()
 for i, s in enumerate(spots["spotlights"]):
     where = f"spotlight #{i + 1} ({s.get('brand', '?')})"
@@ -88,6 +101,8 @@ for i, s in enumerate(spots["spotlights"]):
         day = fd.strftime("%A")
         if day in ("Saturday", "Sunday"):
             err(f"{where}: no picks at weekends ({s['featureDate']} is a {day})")
+        if fd in holidays(fd.year):
+            err(f"{where}: no picks on major holidays ({s['featureDate']} is {holidays(fd.year)[fd]})")
         if tb and day not in ("Tuesday", "Thursday"):
             err(f"{where}: throwbacks only run on Tuesdays and Thursdays ({s['featureDate']} is a {day})")
         if not tb and day in ("Tuesday", "Thursday") and s["featureDate"] >= TB_FROM:
