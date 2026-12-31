@@ -169,7 +169,9 @@ main { padding: 12px 14px 4px; }
 .league-list li.podium { font-weight: 700; margin: 3px 0; border-bottom: 0; border-radius: 6px; }
 .league-list li.podium .rank { min-width: 0; margin-right: 8px; line-height: 1; }
 .league-list li.podium-1 { background: #FAEEDA; font-size: 18px; padding: 10px 10px; }
-.league-list li.podium-1 .rank { font-size: 28px; }
+.league-list li.podium-1 .rank { margin-right: 10px; }
+.league-list .crown { display: block; width: 54px; height: auto; }
+.league-list .spoon { display: block; width: 32px; height: 32px; }
 .league-list li.podium-2 { background: #F1EFE8; font-size: 15.5px; padding: 8px 9px; }
 .league-list li.podium-2 .rank { font-size: 22px; }
 .league-list li.podium-3 { background: #F3E6D8; font-size: 14px; padding: 6px 8px; }

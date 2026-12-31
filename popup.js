@@ -163,8 +163,8 @@ function renderGuru() {
 }
 
 /* ---------- Spotted League Table ---------- */
-// Agencies only (in-house brand teams are left out). Top three get a prize.
-const PODIUM = { 1: ['🏆', 'King of all agencies'], 2: ['🥈', 'First loser'], 3: ['🥄', 'Wooden spoon'] };
+// Agencies only (in-house brand teams are left out). Top three get a prize: the gull crown, a medal and a real wooden spoon.
+const PODIUM = { 1: ['crown', 'King of all agencies'], 2: ['🥈', 'First loser'], 3: ['spoon', 'Wooden spoon'] };
 let showAll = false;
 function renderLeague() {
   const rows = streetCred(DATA.league, DATA.spotlights.spotlights, TODAY);
@@ -176,7 +176,7 @@ function renderLeague() {
     const medal = PODIUM[rank];
     return el('li', { title: why, class: medal ? `podium podium-${rank}` : null },
       el('span', { class: 'who-row' },
-        el('span', { class: 'rank' }, medal ? medal[0] : `${rank}.`),
+        el('span', { class: 'rank' }, rank === 1 || rank === 3 ? el('img', { class: medal[0], src: `icons/${medal[0]}.svg`, alt: `${rank}.` }) : medal ? medal[0] : `${rank}.`),
         el('span', { class: 'who' }, r.name, medal ? el('span', { class: 'podium-label' }, medal[1]) : null)),
       el('span', { class: 'cred' }, r.cred),
     );

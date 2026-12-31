@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>The wooden spoon</title>
+  <g transform="rotate(-45 100 100)">
+    <path d="M88 96 L91 208 Q100 220 109 208 L112 96Z" fill="#C98A4B" stroke="#2C2C2A" stroke-width="9" stroke-linejoin="round"/>
+    <ellipse cx="100" cy="42" rx="42" ry="58" fill="#C98A4B" stroke="#2C2C2A" stroke-width="9"/>
+    <path d="M91 90 H109 L107 130 H93Z" fill="#C98A4B"/>
+    <ellipse cx="100" cy="38" rx="27" ry="41" fill="#A5672F"/>
+    <path d="M80 30 Q84 10 98 5" fill="none" stroke="#E9BE86" stroke-width="7" stroke-linecap="round"/>
+    <path d="M97 118 V168 M104 140 V196" fill="none" stroke="#8A5524" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

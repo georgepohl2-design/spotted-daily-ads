@@ -99,7 +99,7 @@
       ].filter(Boolean));
     } else if (type === 'league') {
       const rows = streetCred(league, spots, date).slice(0, 5);
-      const medal = { 1: ['🏆', 'King of all agencies'], 2: ['🥈', 'First loser'], 3: ['🥄', 'Wooden spoon'] };
+      const medal = { 1: ['crown', 'King of all agencies'], 2: ['🥈', 'First loser'], 3: ['spoon', 'Wooden spoon'] };
       meta.textContent = '2K26 season';
       card.append(...[
         el('p', 'label', 'Spotted League Table'),
@@ -107,7 +107,7 @@
         el('ol', null, ...rows.map((r, idx) => {
           const m = medal[idx + 1];
           return el('li', idx === 0 ? 'p1' : null,
-            el('span', 'who', el('span', 'rank', m ? m[0] : `${idx + 1}.`), el('span', null, r.name, m ? el('small', null, m[1]) : null)),
+            el('span', 'who', el('span', 'rank', idx === 0 || idx === 2 ? Object.assign(new Image(), { src: `../icons/${m[0]}.svg`, alt: `${idx + 1}.`, style: 'width:' + (idx ? 54 : 78) + 'px;vertical-align:middle' }) : m ? m[0] : `${idx + 1}.`), el('span', null, r.name, m ? el('small', null, m[1]) : null)),
             el('span', 'pts', r.cred));
         })),
       ].filter(Boolean));

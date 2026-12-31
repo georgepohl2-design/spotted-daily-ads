@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" width="300" height="260">
+  <title>The gull crown</title>
+  <g stroke="#2C2C2A" stroke-width="8" stroke-linejoin="round">
+    <path d="M34 196 L16 84 L62 138 L84 52 L120 116 L150 24 L180 116 L216 52 L238 138 L284 84 L266 196 Q150 226 34 196Z" fill="#FAC775"/>
+    <path d="M29 188 Q150 220 271 188 L265 230 Q150 262 35 230Z" fill="#EF9F27"/>
+  </g>
+  <path d="M33 114 L44 176 M267 114 L256 176" fill="none" stroke="#FFF1D2" stroke-width="7" stroke-linecap="round"/>
+  <g stroke="#2C2C2A" stroke-width="6">
+    <circle cx="16" cy="78" r="12" fill="#FFFFFF"/><circle cx="84" cy="44" r="13" fill="#A32D2D"/><circle cx="150" cy="17" r="14" fill="#FFFFFF"/><circle cx="216" cy="44" r="13" fill="#A32D2D"/><circle cx="284" cy="78" r="12" fill="#FFFFFF"/>
+  </g>
+  <g stroke="#2C2C2A" stroke-width="5" stroke-linejoin="round">
+    <path d="M62 204 l14 17 l-15 14 l-14 -17Z" fill="#8FC7B8"/><path d="M238 204 l-14 17 l15 14 l14 -17Z" fill="#8FC7B8"/>
+    <ellipse cx="105" cy="226" rx="13" ry="10" fill="#A32D2D"/><ellipse cx="195" cy="226" rx="13" ry="10" fill="#A32D2D"/><path d="M150 214 l17 15 l-17 15 l-17 -15Z" fill="#FFFFFF"/>
+  </g>
+  <g stroke="#2C2C2A" stroke-width="6"><circle cx="150" cy="142" r="51" fill="#FFE0A6"/><circle cx="150" cy="142" r="40" fill="#8FC7B8" stroke-width="5"/></g>
+  <!-- the jewel: the head from gull.svg -->
+  <g transform="translate(52.5 108) scale(.6)">
+    <circle cx="150" cy="78" r="30" fill="#FFFFFF" stroke="#2C2C2A" stroke-width="6"/>
+    <polygon points="176,70 211,81 176,91" fill="#EF9F27" stroke="#854F0B" stroke-width="2"/><circle cx="161" cy="71" r="6.5" fill="#2C2C2A"/><circle cx="163" cy="69" r="1.8" fill="#FFFFFF"/>
+    <line x1="151" y1="59" x2="171" y2="62.5" stroke="#2C2C2A" stroke-width="4.5" stroke-linecap="round"/>
+    <g transform="rotate(-8 150 50)" fill="#2C2C2A"><rect x="130" y="4" width="40" height="46" rx="3"/><ellipse cx="150" cy="51" rx="32" ry="6.5"/></g>
+  </g>
+</svg>
