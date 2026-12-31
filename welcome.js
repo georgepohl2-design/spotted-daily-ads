@@ -1,5 +1,5 @@
-// Opens once, on install, and from "Alert settings" in the popup.
-// Three steps: the Chrome alert, Slack or Teams, then pin the gull.
+// Opens once, on install, and from "Alerts and Slack" in the popup.
+// Two things to do, Slack and the Chrome alert, then done. A gull walks along the progress bar.
 import { store, loadData, pastPicks, todayISO, alertMessage, alertTitle, beforeNoon, isDayOff, nextAdWords } from './lib/data.js';
 import { setNewDot } from './lib/newdot.js';
 import { FEEDBACK_URL, SLACK_URL } from './lib/config.js';
@@ -39,52 +39,63 @@ function show(id) {
   for (const x of ['did-it', 'fix']) $(x).hidden = x !== id;
 }
 
-// ---------- The three steps ----------
+// ---------- The steps and the progress bar ----------
 
 const state = { chrome: !!(await store.get('alertsChecked')), slack: !!(await store.get('slackOn')), pin: false };
+// The preview can pretend with ?slack=demo. In Chrome it needs the real address.
+const SLACK = SLACK_URL || (!hasExt && new URLSearchParams(location.search).get('slack') === 'demo' ? 'https://slack.example' : '');
+let at = 0;
 
 function paint() {
-  const done = { 1: state.chrome, 2: state.slack, 3: state.pin };
+  const done = { 1: state.slack, 2: state.chrome, 3: at === 3 };
+  const names = { 1: 'Slack', 2: 'Chrome alert', 3: 'Done' };
   for (const n of [1, 2, 3]) {
-    $('go-' + n).classList.toggle('done', done[n]);
-    $('go-' + n).querySelector('.num').textContent = done[n] ? '✓' : n;
+    $('go-' + n).parentElement.classList.toggle('done', done[n]);
+    $('go-' + n).textContent = (done[n] ? '✓ ' : '') + names[n];
   }
-  const line = (name, on, off) => `<li><span>${name}</span><b class="${on ? '' : 'off'}">${on ? '✓ On' : off}</b></li>`;
-  $('summary').innerHTML = line('Chrome alert', state.chrome, 'Not checked') + line('Slack message', state.slack, SLACK ? 'Off' : 'Coming soon')
-    + line('Teams message', false, 'Coming soon') + line('Gull in the toolbar', state.pin, 'Not pinned');
+  const line = (name, on, off, n) => `<li><span>${name}</span>${on ? '<b>✓ On</b>' : `<button class="link" data-go="${n}">${off}</button>`}</li>`;
+  $('summary').innerHTML = line('Slack', state.slack, 'Add it', 1) + line('Chrome alert', state.chrome, 'Check it', 2);
+  for (const b of $('summary').querySelectorAll('[data-go]')) b.addEventListener('click', () => go(Number(b.dataset.go)));
+  $('pin').hidden = state.pin;
 }
 
+let saidHello = false;
 function go(n) {
-  for (const x of [1, 2, 3, 4]) $('step-' + x).hidden = x !== n;
+  at = n;
   for (const x of [1, 2, 3]) {
+    $('step-' + x).hidden = x !== n;
     if (x === n) $('go-' + x).setAttribute('aria-current', 'step');
     else $('go-' + x).removeAttribute('aria-current');
   }
+  $('fill').style.width = $('walker').style.left = `${(n / 3) * 100}%`;
   const today = todayISO();
   const next = !isDayOff(today) && beforeNoon() ? 'today at midday' : nextAdWords(today);
   $('next-ad').textContent = `Next ad: ${next}. The gull's on it.`;
   paint();
+  // Say hello when they get here. On a computer that's never asked about Chrome alerts,
+  // this is what makes the "Allow notifications?" box appear. Not once alerts are checked.
+  if (n === 2 && hasExt && !state.chrome && !saidHello) {
+    saidHello = true;
+    notify("You're in. This is what the midday alert looks like.").catch(() => {});
+  }
 }
 for (const n of [1, 2, 3]) $('go-' + n).addEventListener('click', () => go(n));
-$('skip-1').addEventListener('click', () => go(2));
+const afterSlack = () => go(state.chrome ? 3 : 2);
+$('skip-1').addEventListener('click', afterSlack);
+$('next-1').addEventListener('click', afterSlack);
 $('skip-2').addEventListener('click', () => go(3));
 
 // ---------- Slack: one click here, then Allow on Slack's own page ----------
 
-// The preview can pretend with ?slack=demo. In Chrome it needs the real address.
-const SLACK = SLACK_URL || (!hasExt && new URLSearchParams(location.search).get('slack') === 'demo' ? 'https://slack.example' : '');
-
 function paintSlack(step) { // 1 not started, 2 waiting for Allow, 3 connected
-  $('slack-soon').hidden = !!SLACK;
+  $('slack-soon').hidden = !!SLACK || step === 3;
   $('slack-add').hidden = !SLACK || step === 3;
-  $('slack-on').hidden = step !== 3;
-  $('slack-path').hidden = !SLACK;
-  for (const n of [1, 2, 3]) $('path-' + n).className = n < step || step === 3 ? 'done' : n === step ? 'now' : '';
+  $('slack-on').hidden = $('next-1').hidden = step !== 3;
+  $('skip-1').hidden = $('slack-lead').hidden = step === 3;
   $('slack-add').textContent = step === 2 ? 'Open Slack again' : 'Add to Slack';
-  $('slack-note').textContent = step === 2 ? "Slack is open in another tab. Press Allow there, then come back. We'll spot it. If your company checks apps first, send the request and try again once they say yes."
-    : step === 3 ? 'See you in Slack at midday. To stop, press the three dots on any message.'
-      : "Only you get the message. Spotted. can't read your Slack.";
-  $('skip-2').textContent = step === 3 ? 'Next →' : 'Chrome is enough for me →';
+  $('slack-note').textContent = step === 2 ? "Slack is open in another tab. Press Allow there, then come back here. If your company checks apps first, send the request and try again once they say yes."
+    : step === 3 ? 'To stop, press the three dots on any ad.'
+      : "Just for you, or in a channel for the whole team. Spotted. can't read your Slack.";
 }
 if (SLACK) {
   const url = new URL('/slack/install', SLACK);
@@ -99,19 +110,14 @@ if (hasExt) chrome.storage.onChanged.addListener((c) => { if (c.slackOn && c.sla
 
 // ---------- Pin ----------
 
-// Chrome can tell us when the gull is pinned, so the tick shows by itself.
+// Chrome can tell us when the gull is pinned, so that last tip goes away by itself.
 async function checkPin() {
   try { state.pin = (await chrome.action.getUserSettings()).isOnToolbar; } catch (_) { return; }
-  $('pinned').textContent = state.pin ? 'Pinned. Finish' : 'Skip this one';
-  paint();
+  $('pin').hidden = state.pin;
 }
 if (hasExt) { checkPin(); setInterval(checkPin, 1000); }
-$('pinned').addEventListener('click', () => { if (!hasExt) state.pin = true; go(4); });
 
-paintSlack(state.slack ? 3 : 1);
-go(!state.chrome ? 1 : 2); // coming back later? Start at the first thing not done
-
-// ---------- Step 1: the Chrome alert ----------
+// ---------- Step 2: the Chrome alert ----------
 
 // Sent exactly like the real midday alert (stays on screen until clicked). On a Mac those
 // go through "Google Chrome Helper (Alerts)", so the test only passes if that's allowed too.
@@ -150,11 +156,12 @@ $('yes').addEventListener('click', async () => {
   state.chrome = true;
   show('');
   $('send-test').textContent = 'Send another test';
-  go(2);
+  go(3);
 });
 $('no').addEventListener('click', () => show('fix'));
 
-// Say hello straight away. On a computer that's never asked about Chrome alerts,
-// this is what makes the "Allow notifications?" box appear right now.
-// Not when they come back later from "Alert settings".
-if (hasExt && !state.chrome) notify("You're in. This is what the midday alert looks like.").catch(() => {});
+// ---------- Start ----------
+
+// Coming back later? Start at the first thing not done.
+paintSlack(state.slack ? 3 : 1);
+go(!state.slack ? 1 : !state.chrome ? 2 : 3);

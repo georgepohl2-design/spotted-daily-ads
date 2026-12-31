@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Spotted. Dope Daily Ad Campaigns",
   "short_name": "Spotted.",
-  "version": "0.1.3",
-  "version_name": "0.1.3 beta",
+  "version": "0.1.4",
+  "version_name": "0.1.4 beta",
   "description": "Daily ad news and notifications: a dope ad campaign every weekday at midday. Who made it and why it's good. (Beta)",
   "action": {
     "default_title": "Spotted.",
@@ -28,5 +28,10 @@
     "storage",
     "alarms",
     "notifications"
-  ]
+  ],
+  "externally_connectable": {
+    "matches": [
+      "https://spotted-slack.georgepohl2.workers.dev/*"
+    ]
+  }
 }

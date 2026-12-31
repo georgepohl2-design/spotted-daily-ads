@@ -8,7 +8,7 @@ Run it from the repo folder:
 It stops a bad pick going out: missing fields, a duplicate day, a weekend or
 major-holiday pick, a fresh campaign that's more than four weeks old on the day it runs, a
 throwback that isn't a major-award winner from the last year, a week with more
-than three normal video or TV ads, or a link that isn't https. Tuesdays and
+than two normal video or TV ads or no wildcard, or a link that isn't https. Tuesdays and
 Thursdays must be throwbacks.
 """
 import json
@@ -24,7 +24,7 @@ MAJOR_SHOWS = ["Cannes Lions", "D&AD", "The One Show", "Clio", "Effie", "IPA Eff
 MAJOR_PRIZES = ["grand prix", "titanium", "gold", "silver", "bronze", "pencil", "grand effie", "grand clio", "best of show"]
 # What kind of idea it is. Not just ads: stunts, activations and gaming collabs count too.
 FORMATS = ["ad", "stunt", "activation", "partnership", "brand collab", "gaming collab", "out of home",
-           "influencer campaign", "creator series", "seeding", "SMS", "push notification", "app",
+           "influencer campaign", "affiliate", "creator series", "seeding", "SMS", "push notification", "app",
            "audio ad", "live selling", "social show", "clipping", "odd tactic"]
 # When no agency is credited anywhere, the pick says so instead of guessing.
 NO_AGENCY = "No agency found"
@@ -34,6 +34,12 @@ B2B_EVERY_DAYS = 21
 # so odd tactics, stunts and partnerships get in. Counts from this week on.
 MAX_FILMS_A_WEEK = 3
 MIX_FROM = "2026-11-30"
+# From this week on: at most two, and at least one wildcard, a pick most people won't have seen.
+WILD_FROM = "2027-01-04"
+MAX_FILMS_NOW = 2
+# Every pick from this day on needs a "why it's good" line. It goes in the Slack message.
+WHY_FROM = "2026-12-31"
+MAX_WHY = 120
 REQUIRED = ["featureDate", "brand", "agency", "agencyKey", "campaign", "blurb", "source"]
 errors = []
 
@@ -128,12 +134,18 @@ for i, s in enumerate(spots["spotlights"]):
     https(src.get("url"), where)
     if len(s.get("blurb", "")) > 200:
         err(f"{where}: blurb is over 200 characters, keep it blunt")
+    if not s.get("why") and s.get("featureDate", "") >= WHY_FROM:
+        err(f"{where}: missing 'why', the one line on why it's good")
+    if len(s.get("why") or "") > MAX_WHY:
+        err(f"{where}: why is over {MAX_WHY} characters, keep it to one line")
     if s.get("agencyKey") and s["agencyKey"] not in league["agencies"]:
         err(f"{where}: agencyKey '{s['agencyKey']}' isn't listed in league.json agencies")
     if (s.get("agency") == NO_AGENCY) != (s.get("agencyKey") == "none"):
         err(f"{where}: use agency '{NO_AGENCY}' together with agencyKey 'none'")
     if "b2b" in s and not isinstance(s["b2b"], bool):
         err(f"{where}: b2b must be true or false")
+    if "wildcard" in s and not isinstance(s["wildcard"], bool):
+        err(f"{where}: wildcard must be true or false")
     if s.get("format") and s["format"] not in FORMATS:
         err(f"{where}: format must be one of {', '.join(FORMATS)} (got {s['format']!r})")
     if "points" in s and s["points"] not in (1, 2, 3):
@@ -153,8 +165,18 @@ for s in spots["spotlights"]:
         monday = date.fromordinal(fd.toordinal() - fd.weekday()).isoformat()
         films.setdefault(monday, []).append(s.get("brand", "?"))
 for monday, brands in sorted(films.items()):
-    if len(brands) > MAX_FILMS_A_WEEK:
-        err(f"week of {monday}: {len(brands)} normal video/TV ads ({', '.join(brands)}). Max {MAX_FILMS_A_WEEK}: swap one for a stunt, activation, partnership or collab")
+    most = MAX_FILMS_NOW if monday >= WILD_FROM else MAX_FILMS_A_WEEK
+    if len(brands) > most:
+        err(f"week of {monday}: {len(brands)} normal video/TV ads ({', '.join(brands)}). Max {most}: swap one for a stunt, activation, partnership or collab")
+
+weeks = {}
+for s in spots["spotlights"]:
+    if s.get("featureDate", "") >= WILD_FROM:
+        fd = date.fromisoformat(s["featureDate"])
+        weeks.setdefault((fd - timedelta(days=fd.weekday())).isoformat(), []).append(s)
+for monday, picks in sorted(weeks.items()):
+    if not any(s.get("wildcard") for s in picks):
+        err(f"week of {monday}: no wildcard. Mark one pick most people won't have seen with wildcard: true, or go and find one")
 
 for i, q in enumerate(quotes["quotes"]):
     where = f"quote #{i + 1}"

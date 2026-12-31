@@ -14,20 +14,35 @@
   </header>
 
   <main class="card">
-    <ol class="track" aria-label="Setup steps">
-      <li><button id="go-1" class="stop"><span class="num">1</span> Chrome alert</button></li>
-      <li><button id="go-2" class="stop"><span class="num">2</span> Slack or Teams</button></li>
-      <li><button id="go-3" class="stop"><span class="num">3</span> Pin the gull</button></li>
-    </ol>
+    <nav class="track" aria-label="Setup steps">
+      <div class="bar"><span id="fill" class="bar-fill"></span><img id="walker" class="walker" src="icons/gull-walk.svg" alt=""></div>
+      <ol class="stops">
+        <li class="done"><span class="stop">✓ Got it</span></li>
+        <li><button id="go-1" class="stop">Slack</button></li>
+        <li><button id="go-2" class="stop">Chrome alert</button></li>
+        <li><button id="go-3" class="stop">Done</button></li>
+      </ol>
+    </nav>
 
     <section id="step-1">
+      <h1>Get it in your Slack</h1>
+      <p class="lead" id="slack-lead">One dope ad, every weekday at 12. Click the button, then press <b>Allow</b>.</p>
+      <a id="slack-add" class="btn big" target="_blank" hidden>Add to Slack</a>
+      <span id="slack-soon" class="soon">Coming soon</span>
+      <p id="slack-on" class="good" hidden><b>✓ You're in.</b> See you in Slack at midday. Want it in a team channel too? Pick one in the gull's first message.</p>
+      <p id="slack-note" class="small" aria-live="polite"></p>
+      <button id="next-1" class="btn big" hidden>Next</button>
+      <p class="skip"><button id="skip-1" class="link">Not on Slack? Skip →</button></p>
+      <p class="small">On Teams? Coming soon.</p>
+    </section>
+
+    <section id="step-2" hidden>
       <h1>Get it on your desktop</h1>
-      <p class="lead">Every weekday at midday, a dope new ad pops up in Chrome. Let's check you can see it.</p>
-      <p class="muted">Chrome asking to show notifications? Click <b>Allow</b>.</p>
-      <button id="send-test" class="btn">Send me a test alert</button>
+      <p class="lead">The same ad pops up in Chrome at 12. Let's check you can see it. If Chrome asks, click <b>Allow</b>.</p>
+      <button id="send-test" class="btn big">Send me a test alert</button>
 
       <div id="did-it" class="ask" hidden>
-        <p><b>Did a Spotted. alert pop up?</b> It should be at the top right of your screen, waiting for a click.</p>
+        <p><b>Did it pop up?</b> Look at the top right of your screen.</p>
         <div class="row">
           <button id="yes" class="btn">Yes, got it</button>
           <button id="no" class="btn ghost">No, nothing</button>
@@ -41,49 +56,17 @@
         <button id="try-again" class="btn">Try again</button>
         <p class="note">This only lets Chrome show alerts. Websites still have to ask you first.</p>
       </div>
-      <p class="skip"><button id="skip-1" class="link">Skip this one →</button></p>
-    </section>
-
-    <section id="step-2" hidden>
-      <h1>Get it at work too</h1>
-      <p class="lead">The same ad, sent to you as a message at midday. Works on your phone, even with Chrome closed.</p>
-
-      <div class="way" id="slack">
-        <div class="way-top">
-          <h2>Slack</h2>
-          <a id="slack-add" class="btn" target="_blank" hidden>Add to Slack</a>
-          <span id="slack-soon" class="soon">Coming soon</span>
-          <span id="slack-on" class="on" hidden>✓ Connected</span>
-        </div>
-        <ol id="slack-path" class="path" hidden>
-          <li id="path-1">Click the button</li>
-          <li id="path-2">Press Allow in Slack</li>
-          <li id="path-3">Connected</li>
-        </ol>
-        <p id="slack-note" class="small" aria-live="polite">Only you get the message. Spotted. can't read your Slack.</p>
-      </div>
-
-      <div class="way">
-        <div class="way-top"><h2>Teams</h2><span class="soon">Coming soon</span></div>
-      </div>
-      <p class="skip"><button id="skip-2" class="link">Chrome is enough for me →</button></p>
+      <p class="skip"><button id="skip-2" class="link">Skip this one →</button></p>
     </section>
 
     <section id="step-3" hidden>
-      <h1>Pin the gull</h1>
-      <p class="lead">So you can open today's ad whenever you like.</p>
-      <ol class="setup">
-        <li>Click the jigsaw piece at the top right of Chrome.</li>
-        <li>Click the pin next to Spotted.</li>
-      </ol>
-      <p class="muted">A red <span class="dot">1</span> means there's a new ad.</p>
-      <button id="pinned" class="btn">Done</button>
-    </section>
-
-    <section id="step-4" hidden>
       <h1>Sorted.</h1>
       <p class="lead" id="next-ad"></p>
       <ul id="summary" class="summary"></ul>
+      <div id="pin" class="way">
+        <h2>Last thing: pin the gull</h2>
+        <p>Click the jigsaw piece at the top right of Chrome, then the pin next to Spotted. A red <span class="dot">1</span> means there's a new ad.</p>
+      </div>
     </section>
     <p id="feedback" class="feedback" hidden>Spotted. is in beta. <a id="feedback-link" target="_blank" rel="noopener">Tell us what to fix →</a></p>
   </main>
