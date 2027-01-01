@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2027-01-01",
   "rules": "One pick per weekday, none at weekends or on major holidays (Christmas Day, Boxing Day, New Year's Day, Good Friday, Easter Monday). Tuesdays and Thursdays are throwbacks (from 23 Nov 2026): major-award winners from the last year, marked throwback: true. Every other pick is fresh: shown only while it's 28 days old or less. campaignDate = launch or first trade coverage. Blurbs are written in our own words. format: what kind of idea it is (ad, stunt, activation, partnership, brand collab, gaming collab, out of home, influencer campaign, creator series, seeding, SMS, push notification, app, audio ad, live selling, social show, clipping, odd tactic); leave it out for a normal ad. b2b: true for a business-to-business brand (shows a B2B tag). agency 'No agency found' with agencyKey 'none' when no agency is credited anywhere; never guess. source.video: true when the link is the work itself on YouTube or similar, so the button says Watch. award is null unless the work officially won a major award. points: what the pick scores the agency in the Spotted League Table. 1 normally; 2 or 3 for something super special (a top Grand Prix or creative effectiveness win, or work that's genuinely super dope and widely credited).",
   "spotlights": [
     {
@@ -858,6 +858,136 @@
       ],
       "throwback": true,
       "points": 3
+    },
+    {
+      "featureDate": "2027-01-04",
+      "campaignDate": "2026-12-22",
+      "brand": "ASICS",
+      "agency": "Melborp",
+      "agencyKey": "melborp",
+      "agencyUrl": null,
+      "campaign": "Run Your Scroll",
+      "format": "app",
+      "award": null,
+      "blurb": "ASICS works out how far your thumb scrolled this week, then dares you to run it. In Colombia, members who do get 15% off. Your thumb's been in training for years.",
+      "why": "It turns the number everyone feels guilty about into a target you can actually go and hit.",
+      "source": {
+        "name": "The Drum",
+        "url": "https://www.thedrum.com/creative-works/asics-run-your-scroll-by-melborp"
+      },
+      "tags": [
+        "colombia",
+        "sport",
+        "health",
+        "tech"
+      ],
+      "points": 1
+    },
+    {
+      "featureDate": "2027-01-05",
+      "brand": "Popeyes",
+      "agency": "GUT Miami",
+      "agencyKey": "gut",
+      "agencyUrl": null,
+      "campaign": "Pope Yes",
+      "format": "odd tactic",
+      "award": {
+        "show": "Cannes Lions 2026",
+        "prize": "Gold, Social & Creator",
+        "year": 2026
+      },
+      "blurb": "The Vatican named a new pope. Popeyes hit the space bar and posted \"pope yes\". No budget, no boost, a Cannes Gold. Some briefs write themselves.",
+      "why": "Your name might already be the joke. Be ready to post it in the hour it matters.",
+      "source": {
+        "name": "D&AD",
+        "url": "https://www.dandad.org/work/d-ad-awards-archive/pope-yes"
+      },
+      "tags": [
+        "us",
+        "food",
+        "memes",
+        "social"
+      ],
+      "throwback": true,
+      "points": 2
+    },
+    {
+      "featureDate": "2027-01-06",
+      "campaignDate": "2026-12-16",
+      "brand": "Legora",
+      "agency": "NoA Åkestam Holst",
+      "agencyKey": "noa-akestam-holst",
+      "agencyUrl": null,
+      "campaign": "The Unclaimable Gift",
+      "format": "odd tactic",
+      "b2b": true,
+      "wildcard": true,
+      "award": null,
+      "blurb": "A legal AI firm skipped the client gifts and gave $750k to pro bono groups. Try to claim a present anyway: endless terms, CAPTCHAs, then a quiz on the small print.",
+      "why": "Make the thing you don't want people to pick painful, and the thing you do want one click.",
+      "source": {
+        "name": "The Drum",
+        "url": "https://www.thedrum.com/creative-works/legora-the-unclaimable-gift-by-noa-akestam-holst"
+      },
+      "tags": [
+        "b2b",
+        "software",
+        "charity",
+        "sweden"
+      ],
+      "points": 1
+    },
+    {
+      "featureDate": "2027-01-07",
+      "brand": "Vaseline",
+      "agency": "Leo Singapore",
+      "agencyKey": "leo-singapore",
+      "agencyUrl": null,
+      "campaign": "A Real Nigerian Prince",
+      "format": "influencer campaign",
+      "award": {
+        "show": "Cannes Lions 2026",
+        "prize": "Gold, Social & Creator",
+        "year": 2026
+      },
+      "blurb": "Fake body oil is a real problem in Nigeria, so Vaseline hired an actual Nigerian prince. Send his assistant a photo on WhatsApp and it tells you if the bottle's legit. So is he.",
+      "why": "It takes the stereotype everyone already jokes about and makes it the one you can trust.",
+      "source": {
+        "name": "Ads of the World",
+        "url": "https://www.adsoftheworld.com/campaigns/a-real-nigerian-prince"
+      },
+      "tags": [
+        "nigeria",
+        "beauty",
+        "fraud",
+        "creators"
+      ],
+      "throwback": true,
+      "points": 1
+    },
+    {
+      "featureDate": "2027-01-08",
+      "campaignDate": "2026-12-17",
+      "brand": "Clash Royale",
+      "agency": "L&C",
+      "agencyKey": "l-and-c",
+      "agencyUrl": null,
+      "campaign": "I Decree You, Sir",
+      "format": "activation",
+      "award": null,
+      "blurb": "Five players logged in to Clash Royale every single day since 2016. The King knighted them: a permanent Sir title, a badge and a real plaque. Can't buy it. Just ten years.",
+      "why": "It rewards the people who kept turning up, not the ones who paid. Nobody can buy their way in.",
+      "source": {
+        "name": "WeRSM",
+        "url": "https://wersm.com/clash-royale-sir-title-player-loyalty-campaign/"
+      },
+      "tags": [
+        "gaming",
+        "loyalty",
+        "mobile",
+        "finland"
+      ],
+      "points": 1
     }
   ],
   "throwbacksFrom": "2026-11-23"
