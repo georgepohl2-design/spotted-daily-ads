@@ -267,6 +267,22 @@
     "droga5-london": {
       "name": "Droga5 London",
       "url": null
+    },
+    "melborp": {
+      "name": "Melborp",
+      "url": null
+    },
+    "noa-akestam-holst": {
+      "name": "NoA Åkestam Holst",
+      "url": null
+    },
+    "leo-singapore": {
+      "name": "Leo Singapore",
+      "url": null
+    },
+    "l-and-c": {
+      "name": "L&C",
+      "url": null
     }
   },
   "wins": [
